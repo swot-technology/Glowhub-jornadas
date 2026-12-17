@@ -1,0 +1,424 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="robots" content="noindex, nofollow">
+<title>Treinamento das vendedoras · Jornadas do GlowHub</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;500;600;700&display=swap">
+<style>
+  /* Layout: a screening room. The tour's night stage holds the player and the card on screen;
+     the chapter program runs beside it on a wide screen and below it on a phone. */
+  :root {
+    --page: #eef2f9;
+    --paper: #ffffff;
+    --ink: #153258;
+    --ink-2: #52607d;
+    --line: #dbe2ee;
+    --row-hover: #f3f6fb;
+    --accent: #c81d78;
+    --screen: #000000;
+    --night: #0a1634;
+    --night-2: #13275c;
+    --night-line: #2a4180;
+    --on-night: #eef3ff;
+    --on-night-2: #b9c4dc;
+    --lime: #c6ff3d;
+    --sky: #8fd3ff;
+    --amber: #ffd36e;
+    --font: 'Rubik', system-ui, -apple-system, 'Segoe UI', Roboto, sans-serif;
+    --mono: ui-monospace, 'Cascadia Mono', Consolas, 'SFMono-Regular', monospace;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --page: #050b1d;
+      --paper: #0c1838;
+      --ink: #e6ecfa;
+      --ink-2: #a3b0cf;
+      --line: #1f3166;
+      --row-hover: #12224a;
+      --accent: #ff70b8;
+      --night-line: #34508f;
+      color-scheme: dark;
+    }
+  }
+  :root[data-theme="dark"] {
+    --page: #050b1d;
+    --paper: #0c1838;
+    --ink: #e6ecfa;
+    --ink-2: #a3b0cf;
+    --line: #1f3166;
+    --row-hover: #12224a;
+    --accent: #ff70b8;
+    --night-line: #34508f;
+    color-scheme: dark;
+  }
+
+  body {
+    background: var(--page);
+    color: var(--ink);
+    font-family: var(--font);
+    font-size: 15px;
+    line-height: 1.5;
+  }
+  .wrap {
+    max-width: 1320px;
+    margin: 0 auto;
+    padding-left: max(16px, env(safe-area-inset-left, 0px));
+    padding-right: max(16px, env(safe-area-inset-right, 0px));
+    padding-block: 28px 44px;
+    display: grid;
+    gap: 24px;
+  }
+
+  .top { display: grid; gap: 8px; }
+  .brand {
+    margin: 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+  }
+  .brand::before {
+    content: '';
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: var(--accent);
+  }
+  h1 {
+    margin: 0;
+    font-size: clamp(28px, 4.2vw, 42px);
+    font-weight: 700;
+    line-height: 1.1;
+    letter-spacing: -0.01em;
+    text-wrap: balance;
+  }
+  .lede { margin: 0; max-width: 70ch; color: var(--ink-2); }
+  .meta { margin: 0; font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+
+  .grid { display: grid; gap: 20px; align-items: start; }
+  @media (min-width: 1040px) {
+    .grid { grid-template-columns: minmax(0, 1fr) 340px; }
+  }
+
+  .stage {
+    min-width: 0;
+    display: grid;
+    gap: 16px;
+    padding: 12px;
+    border-radius: 16px;
+    border: 1px solid var(--night-line);
+    color: var(--on-night);
+    background: radial-gradient(1200px 600px at 20% 0%, var(--night-2) 0%, var(--night) 60%);
+  }
+  .screen {
+    aspect-ratio: 36 / 25;
+    max-width: 100%;
+    border-radius: 10px;
+    overflow: hidden;
+    background: var(--screen);
+  }
+  .screen video {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: var(--screen);
+  }
+  .now { min-width: 0; display: grid; gap: 14px; padding: 2px 8px 10px; }
+  .now-h { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px; }
+  .eyebrow {
+    margin: 0;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 0.04em;
+    color: var(--lime);
+    font-variant-numeric: tabular-nums;
+  }
+  .nav { display: flex; gap: 8px; }
+  .nav button {
+    font: inherit;
+    font-size: 14px;
+    font-weight: 500;
+    min-height: 40px;
+    padding: 8px 14px;
+    border-radius: 999px;
+    border: 1px solid var(--night-line);
+    background: transparent;
+    color: var(--on-night);
+    cursor: pointer;
+  }
+  .nav button:hover:not(:disabled) { background: var(--night-2); }
+  .nav button:disabled { opacity: 0.45; cursor: default; }
+  .now h2 {
+    margin: 0;
+    font-size: clamp(22px, 2.6vw, 30px);
+    font-weight: 600;
+    line-height: 1.2;
+    text-wrap: balance;
+  }
+  .who { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 6px; }
+  .who li {
+    font-size: 13px;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 1px solid var(--night-line);
+    background: var(--night-2);
+    color: var(--on-night-2);
+  }
+  .flow { list-style: none; margin: 0; padding: 0; display: grid; gap: 14px; }
+  @media (min-width: 720px) {
+    .flow { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  }
+  .flow li { min-width: 0; padding-top: 10px; border-top: 2px solid var(--night-line); }
+  .flow b { display: block; margin-bottom: 4px; font-size: 13px; font-weight: 600; letter-spacing: 0.04em; }
+  .flow p { margin: 0; line-height: 1.55; }
+  .flow li:nth-child(1) { border-color: var(--sky); }
+  .flow li:nth-child(1) b { color: var(--sky); }
+  .flow li:nth-child(2) { border-color: var(--amber); }
+  .flow li:nth-child(2) b { color: var(--amber); }
+  .flow li:nth-child(3) { border-color: var(--lime); }
+  .flow li:nth-child(3) b { color: var(--lime); }
+  .ex { margin: 0; max-width: 82ch; line-height: 1.55; color: var(--on-night-2); }
+  .ex b { font-weight: 500; color: var(--lime); }
+  .seq {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    width: fit-content;
+    font-size: 14px;
+    color: var(--on-night-2);
+    cursor: pointer;
+  }
+  .seq input { width: 18px; height: 18px; margin: 0; accent-color: var(--lime); }
+
+  .program {
+    min-width: 0;
+    padding: 8px;
+    border-radius: 16px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+  }
+  @media (min-width: 1040px) {
+    .program {
+      position: sticky;
+      top: calc(16px + env(safe-area-inset-top, 0px));
+      max-height: calc(100dvh - 32px);
+      overflow: auto;
+    }
+  }
+  .program h2 {
+    margin: 8px 10px 6px;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: var(--ink-2);
+  }
+  .list { list-style: none; margin: 0; padding: 0; display: grid; gap: 2px; }
+  .list button {
+    font: inherit;
+    width: 100%;
+    display: grid;
+    grid-template-columns: 2em minmax(0, 1fr) auto;
+    column-gap: 10px;
+    align-items: baseline;
+    padding: 10px;
+    border: 0;
+    border-radius: 10px;
+    background: transparent;
+    color: var(--ink);
+    text-align: left;
+    cursor: pointer;
+  }
+  .list button:hover { background: var(--row-hover); }
+  .list .n, .list .d { font-size: 13px; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+  .list .t { min-width: 0; font-weight: 500; }
+  .list .w { grid-column: 2 / 4; margin-top: 2px; font-size: 12.5px; color: var(--ink-2); }
+  .list button[aria-current='true'],
+  .list button[aria-current='true']:hover { background: var(--night); color: var(--on-night); }
+  .list button[aria-current='true'] .n { color: var(--lime); }
+  .list button[aria-current='true'] .d,
+  .list button[aria-current='true'] .w { color: var(--on-night-2); }
+
+  .about { max-width: 78ch; display: grid; gap: 10px; color: var(--ink-2); }
+  .about h2 { margin: 0; font-size: 16px; font-weight: 600; color: var(--ink); }
+  .about p { margin: 0; }
+  code {
+    font-family: var(--mono);
+    font-size: 0.9em;
+    padding: 1px 6px;
+    border-radius: 6px;
+    border: 1px solid var(--line);
+    background: var(--paper);
+    overflow-wrap: anywhere;
+  }
+
+  button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+  .stage button:focus-visible, .seq input:focus-visible, .list button[aria-current='true']:focus-visible {
+    outline-color: var(--lime);
+  }
+  [hidden] { display: none !important; }
+  .summary { margin: 0; color: var(--on-night); }
+  .refs { margin: 0; font-size: 12.5px; color: var(--on-night-2); }
+  .visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  body { margin: 0; }
+  .brand a { color: inherit; }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <p class="brand"><a href="../">Jornadas do GlowHub</a> · Treinamento das vendedoras</p>
+    <h1>Treinamento das vendedoras</h1>
+    <p class="lede">O dia da vendedora no GlowHub, do primeiro acesso à festa fechada. Os dois jeitos de a família chegar até você: direto (pela fila de Vendas ou pelo seu número) e pela IA, que passa a conversa com um resumo. Depois, a ficha, o orçamento e a proposta, o desconto, o aceite, o sinal, o adicional e o que vem depois.</p>
+    <p class="meta">9 capítulos · 11 minutos · gravado em 17/12/2026</p>
+  </header>
+
+  <main class="grid">
+    <section class="stage" aria-labelledby="title">
+      <div class="screen">
+        <video id="video" controls playsinline muted preload="metadata"></video>
+      </div>
+      <div class="now">
+        <div class="now-h">
+          <p class="eyebrow" id="eyebrow"></p>
+          <div class="nav">
+            <button type="button" id="prev">Anterior</button>
+            <button type="button" id="next">Próximo</button>
+          </div>
+        </div>
+        <h2 id="title"></h2>
+        <ul class="who" id="who" aria-label="Quem age"></ul>
+        <ol class="flow" id="flow">
+          <li><b>Início</b><p id="start"></p></li>
+          <li><b>Meio</b><p id="middle"></p></li>
+          <li><b>Fim</b><p id="end"></p></li>
+        </ol>
+        <p class="ex" id="ex"><b>Exemplo do guia:</b> <span id="example"></span></p>
+        <p class="summary" id="summary"></p>
+        <p class="ex" id="checkLine"><b>Dica:</b> <span id="check"></span></p>
+        <p class="refs" id="refs"></p>
+        <label class="seq" for="seq">
+          <input type="checkbox" id="seq" checked>
+          Tocar o próximo capítulo quando este acabar
+        </label>
+      </div>
+    </section>
+
+    <nav class="program" aria-labelledby="program-title">
+      <h2 id="program-title">Capítulos</h2>
+      <ol class="list" id="list"></ol>
+    </nav>
+  </main>
+
+  <footer class="about">
+    <h2>Sobre a gravação</h2>
+    <p>Gravado pelo Playwright em 17/12/2026, na demonstração do GlowHub, sobre o canal simulado do WhatsApp: as famílias, os telefones e os valores são inventados.</p>
+    <p>A IA que aparece é a de verdade (o mesmo modelo da produção), respondendo às mensagens das famílias da demonstração. O documento de treinamento traz o passo a passo de cada papel e as dúvidas frequentes.</p>
+  </footer>
+</div>
+
+<script>
+  const CHAPTERS = [{"n": 1, "total": 9, "id": "tv-acesso", "title": "Primeiro acesso: o menu, a disponibilidade e os avisos", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Entrar no GlowHub, conhecer o menu do Comercial e o Atendimento, ficar Disponível para receber conversas e ligar os avisos do aparelho.", "check": "Só recebe conversa quem está Disponível, com o GlowHub aberto e com vaga. Em pausa ou Fora, a distribuição passa você.", "refs": "", "who": ["Vendedora Ana"], "seconds": 65, "file": "01-acesso"}, {"n": 2, "total": 9, "id": "tv-direto", "title": "Caso 1: o lead cai direto para você", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "A família escreve, a conversa entra na fila de Vendas e o GlowHub a entrega para você sozinho, sem precisar aceitar. Você responde dentro do prazo, preenche a ficha e a oportunidade anda no funil.", "check": "O prazo da primeira resposta conta a partir da entrega. Aos 80% chega o aviso \"Responda a…\"; se vencer, a conversa volta para a fila e vai para outra pessoa.", "refs": "", "who": ["Vendedora Ana"], "seconds": 130, "file": "02-direto"}, {"n": 3, "total": 9, "id": "tv-numero", "title": "Caso 1 pelo seu número: a família escreve no seu WhatsApp", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Quando a família escreve no número da Evolution que é seu, a conversa vem direto para você, sem fila e sem IA. Por Nova conversa, você também começa uma conversa nova pelo seu número.", "check": "A Nova conversa manda uma mensagem por número a cada minuto e espera a família responder antes de mandar outra.", "refs": "", "who": ["Vendedora Ana"], "seconds": 60, "file": "03-numero"}, {"n": 4, "total": 9, "id": "tv-ia", "title": "Caso 2: a IA atende e passa a conversa para você", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "A IA conversa com a família, consulta pacotes e datas e, quando a família pede uma pessoa ou está pronta para fechar, passa a conversa com um resumo. Você lê o resumo, confere e continua de onde ela parou.", "check": "Marque \"Resumo certo\" ou \"Resumo errado\": é assim que a gestão melhora a IA. Não repita perguntas que a IA já fez: o resumo e o histórico estão na conversa.", "refs": "", "who": ["Vendedora Ana"], "seconds": 106, "file": "04-ia"}, {"n": 5, "total": 9, "id": "tv-orcamento", "title": "Orçamento, proposta e pré-reserva", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Na oportunidade, você escolhe o dia, o horário e o salão, o pacote, os convidados e os adicionais, vê o preço e monta o orçamento e a proposta. A proposta pré-reserva o horário e vai para a família na conversa.", "check": "Se outra família tem proposta no mesmo horário, as duas ficam Em disputa: avise a família que quem paga o sinal primeiro fica com a data.", "refs": "", "who": ["Vendedora Ana"], "seconds": 67, "file": "05-orcamento"}, {"n": 6, "total": 9, "id": "tv-desconto", "title": "Desconto e preço diferente", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Até o seu teto (5%), o desconto sai na hora. Acima dele, ou num preço abaixo do catálogo, o pedido vai para a gestão comercial e o orçamento sai quando ela aprovar.", "check": "Escreva o motivo do desconto: a gestão decide por ele, e ele fica no histórico da oportunidade.", "refs": "", "who": ["Vendedora Ana"], "seconds": 55, "file": "06-desconto"}, {"n": 7, "total": 9, "id": "tv-fechamento", "title": "Aceite, link do sinal e festa fechada", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "A família aceita a proposta no link, a cobrança do sinal sai sozinha, e você pode gerar o link do cartão. Quando o Financeiro confirma o sinal, a oportunidade vira Festa fechada e a família passa para a Assessoria.", "check": "Ninguém marca a venda como ganha à mão: ela só vira Festa fechada com o sinal confirmado. A festa e a comissão continuam suas.", "refs": "", "who": ["Vendedora Ana"], "seconds": 75, "file": "07-fechamento"}, {"n": 8, "total": 9, "id": "tv-depois", "title": "Adicional, retorno, perda e devolver para a IA", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Depois da venda, você lança um adicional até 2 dias antes da festa. Antes dela, agenda um retorno, devolve a conversa para a IA ou encerra a oportunidade como perdida, com o motivo.", "check": "O retorno agendado é um lembrete só seu: nada é enviado à família. O acompanhamento automático para quando a família responde.", "refs": "", "who": ["Vendedora Ana"], "seconds": 77, "file": "08-depois"}, {"n": 9, "total": 9, "id": "tv-agenda", "title": "Agenda de festas, Calculadora, Painel e Comissão", "start": "", "middle": "", "end": "", "example": "", "area": "Vendedora", "state": "", "summary": "Na Agenda você vê os horários livres e os seus; o que é de outra pessoa aparece como Horário ocupado. A Calculadora faz a conta dos pacotes, o Painel mostra os seus números e a Comissão, o seu extrato do mês.", "check": "A Calculadora só faz a conta: o orçamento que vale é o que você monta na oportunidade.", "refs": "", "who": ["Vendedora Ana"], "seconds": 50, "file": "09-agenda"}];
+  const $ = (id) => document.getElementById(id);
+  const video = $('video');
+  const list = $('list');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let current = -1;
+
+  const clock = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, '0')}`;
+  const slug = (c) => c.id.replace(/^(?:[a-z]|t[vag])-/, '');
+  const fromHash = () => CHAPTERS.findIndex((c) => `#${slug(c)}` === location.hash);
+
+  const buttons = CHAPTERS.map((c, i) => {
+    const li = document.createElement('li');
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.innerHTML =
+      `<span class="n">${String(c.n).padStart(2, '0')}</span><span class="t"></span>` +
+      `<span class="d">${clock(c.seconds)}</span><span class="w"></span>`;
+    b.querySelector('.t').textContent = c.title;
+    b.querySelector('.w').textContent = c.who.join(' · ');
+    b.addEventListener('click', () => {
+      show(i, true);
+      const top = video.getBoundingClientRect().top;
+      if (top < 0 || top > window.innerHeight * 0.5)
+        video.scrollIntoView({ block: 'start', behavior: reduceMotion ? 'auto' : 'smooth' });
+    });
+    li.append(b);
+    list.append(li);
+    return b;
+  });
+
+  function show(i, play) {
+    if (i < 0 || i >= CHAPTERS.length) return;
+    const c = CHAPTERS[i];
+    if (i !== current) {
+      current = i;
+      video.poster = `capas/${c.file}.png`;
+      video.src = `videos/${c.file}.mp4`;
+      $('eyebrow').textContent = `Capítulo ${c.n} de ${c.total} · ${clock(c.seconds)}${c.area ? ` · ${c.area}` : ''}`;
+      $('title').textContent = c.title;
+      $('who').replaceChildren(
+        ...c.who.map((w) => {
+          const li = document.createElement('li');
+          li.textContent = w;
+          return li;
+        }),
+      );
+      // The Financeiro's cards tell a start, a middle and an end; the Comercial's and the Marketing's,
+      // what the feature does and what to check in the operation.
+      const flow = !!c.start;
+      $('flow').hidden = !flow;
+      $('ex').hidden = !flow || !c.example;
+      $('summary').hidden = flow || !c.summary;
+      $('checkLine').hidden = flow || !c.check;
+      $('refs').hidden = flow || !c.refs;
+      $('start').textContent = c.start || '';
+      $('middle').textContent = c.middle || '';
+      $('end').textContent = c.end || '';
+      $('example').textContent = c.example || '';
+      $('summary').textContent = c.summary || '';
+      $('check').textContent = c.check || '';
+      $('refs').textContent = c.refs || '';
+      $('prev').disabled = i === 0;
+      $('next').disabled = i === CHAPTERS.length - 1;
+      buttons.forEach((b, k) => b.setAttribute('aria-current', String(k === i)));
+      if (location.hash !== `#${slug(c)}`) {
+        try {
+          location.replace(`#${slug(c)}`);
+        } catch {
+          /* the hash is a convenience: the chapter shows without it */
+        }
+      }
+    }
+    if (play) video.play().catch(() => {});
+  }
+
+  $('prev').addEventListener('click', () => show(current - 1, true));
+  $('next').addEventListener('click', () => show(current + 1, true));
+  video.addEventListener('ended', () => {
+    if ($('seq').checked && current < CHAPTERS.length - 1) show(current + 1, true);
+  });
+  window.addEventListener('hashchange', () => {
+    const i = fromHash();
+    if (i >= 0 && i !== current) show(i, false);
+  });
+  show(Math.max(0, fromHash()), false);
+</script>
+</body>
+</html>
